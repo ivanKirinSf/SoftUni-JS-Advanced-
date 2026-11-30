@@ -1,15 +1,15 @@
-function search() {
-   
-let townReff = document.getElementById("towns")
-let searchBoxReff = document.getElementById("searchText");
+function search(){
 
-let text = searchBoxReff.textContent()
+    let searchText = document.getElementById("searchText").value.toLowerCase;
 
-for(let el of townReff){
+    let towns = document.querySelectorAll("towns li");
 
-   if(searchBoxReff === townReff){
-      
-   }
-}
+    let matches = 0;
+
+    towns.forEach(function(town){
+
+       let town = 
+
+    })
 
 }
