@@ -1,15 +1,17 @@
+
 function search(){
 
-    let searchText = document.getElementById("searchText").value.toLowerCase;
+let searchText = document.getElementById("searchText");
 
-    let towns = document.querySelectorAll("towns li");
+let towns = document.querySelectorAll("towns li");
 
-    let matches = 0;
+let matches = 0;
 
-    towns.forEach(function(town){
+towns.forEach(function(town)){
 
-       let town = 
+town.style.lineWeight = "none";
+town.style.bildLine = "none"
 
-    })
+}
 
 }
