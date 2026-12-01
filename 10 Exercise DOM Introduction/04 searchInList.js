@@ -1,30 +1,33 @@
 function search(){
 
- let searchText = document.getElementById("searchText").value.toLowerCase();
- let towns = document.querySelectorAll("towns li");
+let searchText = document.getElementById("searchText").value.toLowerCase();
 
- let matches = 0;
+let towns = document.querySelectorAll("town li");
 
- towns.forEach(function(town){
+let matches = 0;
 
-     town.style.fontWeight = "normal";
-     town.style.boldLine = "none";
-
- })
-
- towns.forEach(function(town){
-
-    let townName = town.textContent.toLowerCase()
-
-    if(townName === town){
-
-       matches ++;
+towns.forEach(function(town){
 
     town.style.fontWeight = "normal";
-    town.style.boldLine = "none";
+    town.style.textDecoration = "none";
 
-    }    
+})
 
- })
+towns.forEach(function(town){
+
+    let townName = town.textContent.toLowerCase();
+
+    if(townName.includes(town)){
+
+      town.style.fontWeight = "bold";
+      town.style.textDecoration = "underline"
+
+    }
+
+    matches ++;
+
+})
+
+document.getElementById("result").textContent = `${matches} matches found` 
 
 }
