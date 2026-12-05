@@ -1,38 +1,25 @@
-function solve() {
-   document.querySelector('#searchBtn').addEventListener('click', onClick);
+function solve(){
 
-   const searchRef = document.getElementById("searchField");
+let searchText = document.getElementById("searchField");
 
-   const tableRowRef = document.querySelectorAll("tbody tr")
+let rows = document.querySelectorAll("table tr");
 
+let mailReff = "";
 
+let courseReff = "";
 
-   function onClick() {
-      const searchText = searchRef.value;
+for(let i = 0; i < rows.length; i++){
 
-      if(!searchText){
+let data = rows[i].children;
 
-         return;
+mailReff = data[1];
 
-      }
+courseReff = data[2];
 
-      for(let i = 0; i< tableRowRef.length; i++){
+if(searchText.includes(mailReff)){   
 
-         const tableDataReff = tableRowRef[i].querySelectorAll("td")
+}
 
-         console.log(tableRowRef[i]);
+}
 
-         for(let col = 0; col < tableDataReff.length; col++){
-
-          const tableData = tableDataRef[col].textContent;
-
-          console.log(tableData)
-
-         }
-
-      }
-
-      
-
-   }
 }
