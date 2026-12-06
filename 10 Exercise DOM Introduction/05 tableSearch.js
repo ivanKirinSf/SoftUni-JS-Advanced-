@@ -1,25 +1,11 @@
 function solve(){
 
-let searchText = document.getElementById("searchField");
+   let searchField = document.getElementById("searchField");
 
-let rows = document.querySelectorAll("table tr");
+   let searchBtn = document.getElementById("searchBtn");
 
-let mailReff = "";
+   let tableRows = document.querySelectorAll("tbody tr");
 
-let courseReff = "";
-
-for(let i = 0; i < rows.length; i++){
-
-let data = rows[i].children;
-
-mailReff = data[1];
-
-courseReff = data[2];
-
-if(searchText.includes(mailReff)){   
-
-}
-
-}
-
+   tableRows.forEach(function (){
+   })
 }
