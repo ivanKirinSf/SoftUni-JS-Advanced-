@@ -1,11 +1,23 @@
 function solve(){
 
-   let searchField = document.getElementById("searchField");
+const searchField = document.getElementById("searchField");
 
-   let searchBtn = document.getElementById("searchBtn");
+const searchBtn = document.getElementById("searchBtn");
 
-   let tableRows = document.querySelectorAll("tbody tr");
+const rows = document.querySelectorAll("tbody td");
 
-   tableRows.forEach(function (){
-   })
+searchBtn.addEventListener("click", () => {
+      
+searchField.value.toLocaleLowerCase();
+
+if(searchBtn === ""){
+
+    return;
+
+}
+
+rows.forEach( class.select)
+
+})
+
 }
