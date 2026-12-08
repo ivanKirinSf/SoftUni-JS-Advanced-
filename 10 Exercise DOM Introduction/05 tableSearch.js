@@ -1,23 +1,27 @@
 function solve(){
 
-const searchField = document.getElementById("searchField");
+let searchField = document.getElementById("searchField");
 
-const searchBtn = document.getElementById("searchBtn");
+let searchBtn = document.getElementById("searchBtn");
 
-const rows = document.querySelectorAll("tbody td");
+let rows = document.querySelectorAll("tbody td");
 
-searchBtn.addEventListener("click", () => {
-      
-searchField.value.toLocaleLowerCase();
+searchBtn.addEventListener("click", () => 
 
-if(searchBtn === ""){
+    const searchField = searchField.value.toLowerCase();
+    
+    searchField.value = "";
 
-    return;
+    rows.forEach(row => {
 
-}
+        row.classSelect(remove);
 
-rows.forEach( class.select)
+    });
 
-})
+    if(searchField.value === ""){
+        return;
+    }
+
+)
 
 }
