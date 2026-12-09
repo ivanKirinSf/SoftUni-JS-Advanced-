@@ -6,22 +6,18 @@ let searchBtn = document.getElementById("searchBtn");
 
 let rows = document.querySelectorAll("tbody td");
 
-searchBtn.addEventListener("click", () => 
+searchBtn.addEventListener( "click", () => {
 
-    const searchField = searchField.value.toLowerCase();
-    
-    searchField.value = "";
+   let searchText = searchField.value.toLowerCase();
 
-    rows.forEach(row => {
+   searchField.value = "";
 
-        row.classSelect(remove);
+   rows.forEach(row => {
 
-    });
+    row.classList.remove("select")
 
-    if(searchField.value === ""){
-        return;
-    }
+   })
 
-)
+})
 
 }
