@@ -4,19 +4,39 @@ let searchField = document.getElementById("searchField");
 
 let searchBtn = document.getElementById("searchBtn");
 
-let rows = document.querySelectorAll("tbody td");
+let row = document.querySelectorAll("tbody tr");
 
-searchBtn.addEventListener( "click", () => {
+searchBtn.forEach("click", () =>{
 
-   let searchText = searchField.value.toLowerCase();
+let searchText = searchField.value.toLowerCase();
 
-   searchField.value = "";
+searchField.value = "";
 
-   rows.forEach(row => {
+row.forEach(row => {
 
-    row.classList.remove("select")
+  row.classList.remove("select");
 
-   })
+})
+
+})
+
+if(searchField === ""){
+  return;
+}
+
+row.forEach(cell => {
+
+  let cells = Array.from(cell)
+  .map(cell.textContent.toLowerCase())
+  .join("");
+
+  let rowText = cells.querySelectorAll("td");
+
+  if(rowText.includes(searchText)){
+
+      row.classList.add("select");
+
+  }
 
 })
 
