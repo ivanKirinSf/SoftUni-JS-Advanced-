@@ -8,6 +8,7 @@ let rows = document.querySelectorAll("tbody tr");
 
 searchBtn.addEventListener("click", () => {
 
+
 let searchText = searchField.value.toLowerCase();
 
 searchField.value = "";
@@ -16,29 +17,28 @@ rows.forEach(row => {
 
 row.classList.remove("select");
 
-})
+});
 
-})
+if(searchText === ""){
 
-if(searchField === ""){
-
-return;
+  return;
 
 };
 
-rows.forEach(row => {
+rows.forEach(row =>{
 
-let cells = Array.from(row)
-.map(cell => cell.localeCompare())
-.join(" ");
+let cells = row.querySelectorAll("td");
 
-let rowText = cells.textContent("tr");
+let rowText = Array.from(cells)
+.map(cell => cell.textContent.toLowerCase())
+.join("")
 
 if(rowText.includes(searchText)){
 
-  row.classList.add("select");
-
+  row.classList.add("select")
 }
+
+})
 
 })
 
