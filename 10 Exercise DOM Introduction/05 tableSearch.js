@@ -4,39 +4,41 @@ let searchField = document.getElementById("searchField");
 
 let searchBtn = document.getElementById("searchBtn");
 
-let row = document.querySelectorAll("tbody tr");
+let rows = document.querySelectorAll("tbody tr");
 
-searchBtn.forEach("click", () =>{
+searchBtn.addEventListener("click", () => {
 
 let searchText = searchField.value.toLowerCase();
 
 searchField.value = "";
 
-row.forEach(row => {
+rows.forEach(row => {
 
-  row.classList.remove("select");
+row.classList.remove("select");
 
 })
 
 })
 
 if(searchField === ""){
-  return;
+
+return;
+
+};
+
+rows.forEach(row => {
+
+let cells = Array.from(row)
+.map(cell => cell.localeCompare())
+.join(" ");
+
+let rowText = cells.textContent("tr");
+
+if(rowText.includes(searchText)){
+
+  row.classList.add("select");
+
 }
-
-row.forEach(cell => {
-
-  let cells = Array.from(cell)
-  .map(cell.textContent.toLowerCase())
-  .join("");
-
-  let rowText = cells.querySelectorAll("td");
-
-  if(rowText.includes(searchText)){
-
-      row.classList.add("select");
-
-  }
 
 })
 
