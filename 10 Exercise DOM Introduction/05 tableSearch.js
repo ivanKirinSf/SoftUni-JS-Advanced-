@@ -1,45 +1,44 @@
 function solve(){
 
-let searchField = document.getElementById("searchField");
+  let searchField = document.getElementById("searchField");
 
-let searchBtn = document.getElementById("searchBtn");
+  let searchBtn = document.getElementById("searchBtn");
 
-let rows = document.querySelectorAll("tbody tr");
+  let rows = document.querySelectorAll("tbody tr");
 
-searchBtn.addEventListener("click", () => {
+  searchBtn.addEventListener("click", () => {
 
+      let searchText = searchField.value.toLowerCase();
 
-let searchText = searchField.value.toLowerCase();
+      searchField.vaue = "";
 
-searchField.value = "";
+      rows.forEach(row => {
 
-rows.forEach(row => {
+      row.classList.remove("select");
 
-row.classList.remove("select");
+      })
 
-});
+      if(searchText === ""){
 
-if(searchText === ""){
+        return;
 
-  return;
+      }
+      rows.forEach(row => {
 
-};
+       let cells = row.querySelectorAll("td");
 
-rows.forEach(row =>{
+       let rowText = Array.from(cells)
+       .map( cell => cell.textContent.toLowerCase() )
+       .join(" ");
 
-let cells = row.querySelectorAll("td");
+       if(rowText.includes(searchText)){
 
-let rowText = Array.from(cells)
-.map(cell => cell.textContent.toLowerCase())
-.join("")
+         row.classList.add("select")
 
-if(rowText.includes(searchText)){
+       }
 
-  row.classList.add("select")
-}
+      })
 
-})
-
-})
+  })
 
 }
