@@ -1,13 +1,11 @@
 function solve() {
 
-  let input = document.getElementById("input").ariaValueMax;
+let input = document.getElementById("input").value;
 
-  let output = document.getElementById("output")
+let output = document.getElementById("output");
 
+input.value = "";
 
-  let innerHtml = input.innerHtml("");
-
-  let sentences = input.split(". ");
-
+let sentences = input.split(". ").filter(trim().)
 
 }
