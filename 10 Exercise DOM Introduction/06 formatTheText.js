@@ -1,21 +1,21 @@
 function solve(){
 
-let input = document.getElementById("input").value;
+    let input = document.getElementById("input").value;
 
-let output = dacument.getElementById("output");
+    let output = document.getElementById("output");
 
-output.innerHTML = "";
+    let sentences = input.split(".").filter(sentence=>sentence.trim().length>0);
 
-let sentences = input.split(".").filter(sentence=>sentence.trim().length>0);
+    output.innerHTML = "";
 
-for(let i = 0; i < sentences.length; i+=3){
+    for(let i = 0; i<sentences.length; i+=3){
 
-let paragraphText = sentences.slice(i, i+3);
+    let paragraphText = sentences.slice(i,i+3);
 
-let paragraph = `<p> ${paragraphText.join(". ")}.</p>`;
+    let paragraph = `<p>${paragraphText.join(".")}.</p>`;
 
-output.innerHTML = paragraph;
+    output.innerHTML += paragraph;
 
-}
+    }
 
 }
