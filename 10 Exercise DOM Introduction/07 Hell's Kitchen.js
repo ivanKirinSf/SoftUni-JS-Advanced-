@@ -1,6 +1,5 @@
 function solve(){
 
-
 let textAreaReff = document.querySelector("textarea");
 
 let btnReff = document.getElementById("btnSend");
@@ -13,6 +12,10 @@ let workerName = "";
 
 let workerSalary = "";
 
+let totalSalaries = 0;
+      
+let bestSalary = 0; 
+
 btnReff.onclick = function(){
 
    let input = textAreaReff.value;
@@ -21,11 +24,27 @@ btnReff.onclick = function(){
 
    let restaurantsObj = {};
 
+   //restaurantsObj.name = "";
+
+   //restaurantsObj.workers =  [];
+
    for(let restaurant of restaurants){
 
       let restaurantData = restaurant.split("-");
 
       let restaurantName = restaurantData[0].trim();
+
+      if(!restaurantsObj.hasOwnProperty(restaurantName)){
+
+         restaurantsObj[restaurantName] = {};
+
+         restaurantsObj[restaurantName]["workers"] = [];                  
+
+         restaurantsObj[restaurantName].averageSalary = 0;
+
+         restaurantsObj[restaurantName].bestSalary = 0;
+
+      }
 
       let workersArr = restaurantData[1].split(",");
 
@@ -33,14 +52,36 @@ btnReff.onclick = function(){
 
          let temp = worker.trim().split(" ")
 
-         workerName = temp[0];
+         workerName = temp[0];         
 
-         workerSalary = temp[1];
+         workerSalary = Number(temp[1]);
+
+         let workerObj = {};
+
+         workerObj.name = workerName;
+
+         workerObj.salary = workerSalary;
+         
+         restaurantsObj[restaurantName]["workers"].push(workerObj);         
+
+         totalSalaries += workerSalary;         
+
+         if(workerSalary > restaurantsObj[restaurantName].bestSalary){
+
+            bestSalary = workerSalary;
+
+         }
+
       }
+
+      restaurantsObj[restaurantName].averageSalary = totalSalaries/restaurantsObj[restaurantName]["workers"].length;
+
+      restaurantsObj[restaurantName].bestSalary = bestSalary;
+
+      bestSalary = 0;
 
    }
 
 }
-
 
 }
