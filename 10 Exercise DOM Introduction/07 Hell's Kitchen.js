@@ -16,11 +16,17 @@ let totalSalaries = 0;
       
 let bestSalary = 0; 
 
+let bestAverageSalary = 0;
+
+let bestRestaurant = "";
+
+let bestRestaurantObj = {};
 btnReff.onclick = function(){
 
    let input = textAreaReff.value;
 
-   let restaurants = JSON.parse(input);
+   let restaurants = JSON.parse(input); // ["PizzaHut - Peter 500, George 300, Mark 800", "TheLake - Bob 1300, Joe 780, Jane 660"]
+
 
    let restaurantsObj = {};
 
@@ -30,9 +36,9 @@ btnReff.onclick = function(){
 
    for(let restaurant of restaurants){
 
-      let restaurantData = restaurant.split("-");
+      let restaurantData = restaurant.split("-");  // ["PizzaHut", "Peter 500, George 300, Mark 800"]
 
-      let restaurantName = restaurantData[0].trim();
+      let restaurantName = restaurantData[0].trim(); // "PizzaHut"
 
       if(!restaurantsObj.hasOwnProperty(restaurantName)){
 
@@ -46,32 +52,35 @@ btnReff.onclick = function(){
 
       }
 
-      let workersArr = restaurantData[1].split(",");
+      let workersArr = restaurantData[1].split(","); // ["Peter 500", "George 300", "Mark 800"]
 
       for(let worker of workersArr){
 
-         let temp = worker.trim().split(" ")
+         let temp = worker.trim().split(" ") // ["Peter", "500"]
 
-         workerName = temp[0];         
+         workerName = temp[0];       //   "Peter"
 
-         workerSalary = Number(temp[1]);
+         workerSalary = Number(temp[1]); // 500
 
-         let workerObj = {};
+         let workerObj = {}; 
 
-         workerObj.name = workerName;
+         workerObj.name = workerName;  //workerObj { name:"Peter" }
 
-         workerObj.salary = workerSalary;
+         workerObj.salary = workerSalary; //workerObj { name:"Peter", salary: 500}
          
-         restaurantsObj[restaurantName]["workers"].push(workerObj);         
+         restaurantsObj[restaurantName]["workers"].push(workerObj); // restaurantsObj{ PizzaHut{workers=[workerObj{name:"Peter", salary: 500}]}}        
 
-         totalSalaries += workerSalary;         
+      }
 
-         if(workerSalary > restaurantsObj[restaurantName].bestSalary){
+      for(let el of restaurantsObj[restaurantName].workers){
 
-            bestSalary = workerSalary;
+         totalSalaries += el.salary;
+         
+         if(el.salary > bestSalary){
+
+            bestSalary = el.salary;
 
          }
-
       }
 
       restaurantsObj[restaurantName].averageSalary = totalSalaries/restaurantsObj[restaurantName]["workers"].length;
@@ -80,7 +89,41 @@ btnReff.onclick = function(){
 
       bestSalary = 0;
 
+      totalSalaries = 0;
+
    }
+
+   for(let obj in restaurantsObj){
+
+     let objAverageSalary = restaurantsObj[obj].averageSalary;
+
+     if(objAverageSalary > bestAverageSalary){
+
+      bestAverageSalary = objAverageSalary;
+
+      bestRestaurant = obj;
+
+     }
+
+}
+
+bestRestaurantObj = restaurantsObj[bestRestaurant];
+
+let output1 = `Name: ${bestRestaurantObj.restaurantName} Average Salary: ${bestRestaurantObj.averageSalary.toFixed(2)} Best Salary: ${bestRestaurantObj.bestSalary.toFixed(2)}`
+
+bestRestaurantReff.textContent = output1;
+
+let output2 = "";
+
+for(let line of restaurantsObj[bestRestaurant].worker){
+
+let text = `Name:${line.name} With Salary:${line.salary}`
+
+output2 += text
+
+}
+
+workersReff.textContent = output2;
 
 }
 
