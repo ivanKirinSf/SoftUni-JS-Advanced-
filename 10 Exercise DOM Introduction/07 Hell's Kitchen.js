@@ -64,7 +64,7 @@ btnReff.onclick = function(){
 
          let workerObj = {}; 
 
-         workerObj.name = workerName;  //workerObj { name:"Peter" }
+         workerObj.name = workerName; //workerObj { name:"Peter" }
 
          workerObj.salary = workerSalary; //workerObj { name:"Peter", salary: 500}
          
@@ -109,21 +109,23 @@ btnReff.onclick = function(){
 
 bestRestaurantObj = restaurantsObj[bestRestaurant];
 
-let output1 = `Name: ${bestRestaurantObj.restaurantName} Average Salary: ${bestRestaurantObj.averageSalary.toFixed(2)} Best Salary: ${bestRestaurantObj.bestSalary.toFixed(2)}`
+let output1 = `Name: ${bestRestaurant} Average Salary: ${bestRestaurantObj.averageSalary.toFixed(2)} Best Salary: ${bestRestaurantObj.bestSalary.toFixed(2)}`
 
-bestRestaurantReff.textContent = output1;
+bestRestaurantReff.querySelector('p').textContent = output1;
 
 let output2 = "";
 
-for(let line of restaurantsObj[bestRestaurant].worker){
+let sortedWorkers = bestRestaurantObj.workers.sort((a, b) => b.salary - a.salary)
 
-let text = `Name:${line.name} With Salary:${line.salary}`
+for(let line of sortedWorkers){
+
+let text = ` Name: ${line.name} With Salary: ${line.salary}`
 
 output2 += text
 
 }
 
-workersReff.textContent = output2;
+workersReff.querySelector('p').textContent = output2;
 
 }
 
